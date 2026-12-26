@@ -1,0 +1,9 @@
+{
+  "appId": "it.passaggi.modenasassuolo",
+  "appName": "Passaggi a livello",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": true }
+  }
+}
