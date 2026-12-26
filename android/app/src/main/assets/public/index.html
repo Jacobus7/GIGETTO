@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://api.mapbox.com https://*.tiles.mapbox.com; connect-src 'self' https://api.mapbox.com https://overpass-api.de; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123a91">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Passaggi a livello e posizione stimata dei treni sulla linea Modena–Sassuolo.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Passaggi a livello · Modena–Sassuolo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <div class="sub">Linea Modena – Sassuolo</div>
+      <h1>Passaggi a livello</h1>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <div id="map" role="region" aria-label="Mappa della linea"></div>
+
+  <div class="live"><i></i>Stima in tempo reale</div>
+
+  <div class="stile" id="stile">
+    <button data-k="chiaro">Chiaro</button>
+    <button data-k="strade">Strade</button>
+    <button data-k="scuro">Scuro</button>
+    <button data-k="satellite">Satellite</button>
+  </div>
+
+  <section class="sheet">
+    <div class="grab"></div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+
+    <div class="label" id="label">Cerco il passaggio…</div>
+    <div class="name" id="name"></div>
+    <div class="big" id="big">--</div>
+    <div class="meta" id="meta"></div>
+
+    <ul class="list" id="list"></ul>
+
+    <div class="row">
+      <span>Ritardo treni: <b id="delayVal">0</b> min</span>
+      <input type="range" id="delay" min="-3" max="20" step="1" value="0" aria-label="Ritardo dei treni in minuti">
+    </div>
+
+    <button class="btn" id="notify">🔔 Avvisami 5 minuti prima</button>
+
+    <p class="note">Le posizioni dei treni sono <b>stimate</b> dall'orario ufficiale TPER (valido dal 13/12/2026 all'11/12/2027), non dal GPS reale. Per conferme in tempo reale controlla il sito TPER o l'app Roger.</p>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
