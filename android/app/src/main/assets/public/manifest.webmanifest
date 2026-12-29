@@ -1,13 +1,13 @@
 {
-  "name": "Passaggi a livello Modena–Sassuolo",
-  "short_name": "Passaggi",
-  "description": "Passaggi a livello e posizione stimata dei treni sulla linea Modena–Sassuolo",
+  "name": "Antigigetto",
+  "short_name": "Antigigetto",
+  "description": "Passaggi a livello e posizione stimata dei treni Modena–Sassuolo",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b2a6f",
-  "theme_color": "#123a91",
+  "background_color": "#0a1020",
+  "theme_color": "#1d4fc4",
   "lang": "it",
   "icons": [
     {

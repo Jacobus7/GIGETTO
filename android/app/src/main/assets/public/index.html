@@ -4,59 +4,115 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://api.mapbox.com https://*.tiles.mapbox.com; connect-src 'self' https://api.mapbox.com https://overpass-api.de; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123a91">
+<meta name="theme-color" content="#1d4fc4">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="description" content="Passaggi a livello e posizione stimata dei treni sulla linea Modena–Sassuolo.">
+<meta name="description" content="Antigigetto: passaggi a livello e posizione stimata dei treni sulla linea Modena–Sassuolo.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>Passaggi a livello · Modena–Sassuolo</title>
+<title>Antigigetto</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div id="splash" aria-hidden="true">
+  <svg class="logo" viewBox="290 190 420 810" xmlns="http://www.w3.org/2000/svg">
+    <rect x="300" y="200" width="400" height="570" rx="130" fill="#fff"/>
+    <rect x="300" y="560" width="400" height="210" rx="130" fill="#ffc414"/>
+    <rect x="345" y="262" width="310" height="236" rx="78" fill="#14245e"/>
+    <rect x="352" y="596" width="116" height="22" rx="11" fill="#fff"/>
+    <rect x="532" y="596" width="116" height="22" rx="11" fill="#fff"/>
+    <rect x="330" y="706" width="340" height="10" rx="5" fill="#14245e"/>
+    <rect x="330" y="770" width="340" height="30" rx="16" fill="#fff"/>
+    <line x1="430" y1="835" x2="345" y2="985" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+    <line x1="570" y1="835" x2="655" y2="985" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+    <line x1="430" y1="835" x2="345" y2="985" stroke="#ffc414" stroke-width="10" stroke-linecap="round"/>
+    <line x1="570" y1="835" x2="655" y2="985" stroke="#ffc414" stroke-width="10" stroke-linecap="round"/>
+  </svg>
+  <h2>Antigigetto</h2>
+  <p>Passaggi a livello</p>
+  <div class="bar"><i></i></div>
+</div>
+
 <div id="app">
   <header>
-    <div>
+    <div class="brand">
       <div class="sub">Linea Modena – Sassuolo</div>
-      <h1>Passaggi a livello</h1>
+      <h1>Antigigetto</h1>
     </div>
-    <div class="clock" id="clock">--:--</div>
+    <div class="hdr-r">
+      <div class="clock" id="clock">--:--</div>
+      <button class="icon-btn" id="tema" aria-label="Cambia modalità giorno/notte" aria-pressed="false">☾</button>
+      <button class="icon-btn" id="info-btn" aria-label="Informazioni">i</button>
+    </div>
   </header>
 
   <div id="map" role="region" aria-label="Mappa della linea"></div>
 
-  <div class="live"><i></i>Stima in tempo reale</div>
+  <div class="live" id="live"><i></i>Stima in tempo reale</div>
 
-  <div class="stile" id="stile">
+  <div class="stile" id="stile" role="group" aria-label="Stile mappa">
     <button data-k="chiaro">Chiaro</button>
     <button data-k="strade">Strade</button>
     <button data-k="scuro">Scuro</button>
     <button data-k="satellite">Satellite</button>
   </div>
 
-  <section class="sheet">
-    <div class="grab"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="sheet collapsed" id="sheet">
+    <button class="handle" id="handle" aria-expanded="false" aria-label="Apri o chiudi l'elenco dei passaggi"><span></span></button>
+
     <div class="status" id="status" role="status" aria-live="polite"></div>
-    <div class="chips" id="chips"></div>
 
-    <div class="label" id="label">Cerco il passaggio…</div>
-    <div class="name" id="name"></div>
-    <div class="big" id="big">--</div>
-    <div class="meta" id="meta"></div>
-
-    <ul class="list" id="list"></ul>
-
-    <div class="row">
-      <span>Ritardo treni: <b id="delayVal">0</b> min</span>
-      <input type="range" id="delay" min="-3" max="20" step="1" value="0" aria-label="Ritardo dei treni in minuti">
+    <div class="hero">
+      <div class="label" id="label">Cerco il passaggio…</div>
+      <div class="name" id="name"></div>
+      <div class="big" id="big">--</div>
+      <div class="meta" id="meta"></div>
     </div>
 
-    <button class="btn" id="notify">🔔 Avvisami 5 minuti prima</button>
+    <div class="confirm" id="confirm" hidden>
+      <p id="confirmTxt"></p>
+      <div class="btns">
+        <button class="btn primary" id="si">Sì, è passato</button>
+        <button class="btn" id="no">Non ancora</button>
+      </div>
+    </div>
 
-    <p class="note">Le posizioni dei treni sono <b>stimate</b> dall'orario ufficiale TPER (valido dal 13/12/2026 all'11/12/2027), non dal GPS reale. Per conferme in tempo reale controlla il sito TPER o l'app Roger.</p>
+    <div class="chips" id="chips"></div>
+
+    <div class="extra">
+      <ul class="list" id="list"></ul>
+      <p class="learned" id="learned"></p>
+      <label class="switch-row">
+        <span>Avvisami se sono entro 400 m e il treno passa tra meno di 5 minuti</span>
+        <input type="checkbox" id="avvisi" role="switch" aria-label="Avvisi di prossimità">
+      </label>
+    </div>
   </section>
 </div>
+
+<div class="prova" id="prova" hidden>
+  <div class="prova-t">Modalità prova</div>
+  <label>Ora simulata <b id="pOra">--:--</b>
+    <input type="range" id="pOff" min="-120" max="240" step="1" value="0"></label>
+  <button class="btn" id="pReset">Torna all'ora reale</button>
+  <p id="pInfo"></p>
+</div>
+
+<dialog id="info" aria-labelledby="info-title">
+  <h2 id="info-title">Antigigetto</h2>
+  <p>Passaggi a livello e posizione stimata dei treni sulla linea Modena–Sassuolo.</p>
+  <h3>Come leggere la mappa</h3>
+  <p>I treni sono <b>stimati</b> dall'orario ufficiale TPER (valido dal 13/12/2026 all'11/12/2027), non dal GPS reale. Le tue conferme dei passaggi servono a migliorare la stima.</p>
+  <p>Per conferme in tempo reale controlla il sito TPER o l'app Roger.</p>
+  <h3>Dati e crediti</h3>
+  <p>Mappa: © <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">Mapbox</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Passaggi a livello da OpenStreetMap.</p>
+  <p class="muted">Le tue conferme e le preferenze restano sul dispositivo. Nessun dato personale viene inviato.</p>
+  <div class="btns"><button class="btn primary" id="info-close">Chiudi</button></div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data.js"></script>
