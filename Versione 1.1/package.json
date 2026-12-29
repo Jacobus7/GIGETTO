@@ -1,0 +1,22 @@
+{
+  "name": "antigigetto",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Antigigetto: passaggi a livello Modena\u2013Sassuolo",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/local-notifications": "^7.0.7"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

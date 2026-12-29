@@ -1,0 +1,13 @@
+{
+  "appId": "it.passaggi.modenasassuolo",
+  "appName": "Antigigetto",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}
